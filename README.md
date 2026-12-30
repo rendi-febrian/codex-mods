@@ -6,6 +6,13 @@ A Codex plugin marketplace.
 |---|---|
 | [`codex-context-bar`](./plugins/codex-context-bar) | Context bar for a Codex session: window fill, tokens in/out per turn, cached tokens, and estimated cost — read from the session's own rollout, so it costs nothing but the read. |
 
+## Privacy and telemetry
+
+The [Context Bar script](plugins/codex-context-bar/scripts/context_bar.py) reads local Codex session files, the model cache and optional pricing configuration. It calculates usage and estimated cost locally without making network requests or sending telemetry to the developer.
+
+- Raw session files can contain private conversations. Keep them local. JSON output can include the session filename, working directory and configuration path.
+- The optional `--card` output writes an HTML file locally. Review it before sharing. When you run the plugin in Codex, tool output may enter the conversation and is subject to the host's data settings.
+
 ## Install
 
 ```bash
